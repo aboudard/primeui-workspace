@@ -54,4 +54,4 @@ pnpm build
 npm publish          # ou : npm run release
 ```
 
-Consommateurs : `../ng-primeui`, `../react-primeui`, `../vue-primeui`. L'ancien paquet `lib-primeui` peut être retiré de Verdaccio une fois ceux-ci migrés.
+Consommateurs : `../../apps/ng-primeui`, `../../apps/react-primeui`, `../../apps/vue-primeui`. L'ancien paquet `lib-primeui` peut être retiré de Verdaccio une fois ceux-ci migrés.

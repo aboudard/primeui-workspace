@@ -4,13 +4,13 @@ This repository contains a shared TypeScript library and three example applicati
 
 ## Repository Layout
 
-- [`lib-primeui/`](lib-primeui/README.md) (`@abo/lib-primeui`): shared TypeScript types and values (`User`, `DEFAULT_USER`) plus the PrimeUIX theme customization defaults (`PrimeUIPreset`).
-- `ng-primeui/`: Angular application using PrimeNG, PrimeIcons for Angular, and the shared library.
-- `react-primeui/`: React application using PrimeReact UI components, PrimeIcons for React, and the shared library.
-- `vue-primeui/`: Vue application using PrimeVue, PrimeIcons for Vue, Vite, and the shared library.
-- `back-todo/`: NestJS backend. It does not depend on the shared library.
+- [`packages/lib-primeui/`](packages/lib-primeui/README.md) (`@abo/lib-primeui`): shared TypeScript types and values (`User`, `DEFAULT_USER`) plus the PrimeUIX theme customization defaults (`PrimeUIPreset`).
+- `apps/ng-primeui/`: Angular application using PrimeNG, PrimeIcons for Angular, and the shared library.
+- `apps/react-primeui/`: React application using PrimeReact UI components, PrimeIcons for React, and the shared library.
+- `apps/vue-primeui/`: Vue application using PrimeVue, PrimeIcons for Vue, Vite, and the shared library.
+- `apps/back-todo/`: NestJS backend. It does not depend on the shared library.
 
-All five directories are packages of one pnpm workspace ([`pnpm-workspace.yaml`](pnpm-workspace.yaml)) with a single root [`pnpm-lock.yaml`](pnpm-lock.yaml). The apps depend on the library with `"@abo/lib-primeui": "workspace:*"`, so they always use the local `lib-primeui/` sources. Verdaccio is not needed for development.
+All five directories are packages of one pnpm workspace ([`pnpm-workspace.yaml`](pnpm-workspace.yaml)) with a single root [`pnpm-lock.yaml`](pnpm-lock.yaml). The apps depend on the library with `"@abo/lib-primeui": "workspace:*"`, so they always use the local `packages/lib-primeui/` sources. Verdaccio is not needed for development.
 
 ## Requirements
 
@@ -50,12 +50,12 @@ The package scripts remain available when running `pnpm <script>` from an indivi
 
 Known failures inherited from `main`:
 
-- React `build` runs `tsc -b` first, which fails on the unused `setTitle` in `react-primeui/src/App.tsx`. `pnpm --filter react-primeui exec vite build` succeeds.
+- React `build` runs `tsc -b` first, which fails on the unused `setTitle` in `apps/react-primeui/src/App.tsx`. `pnpm --filter react-primeui exec vite build` succeeds.
 - The Angular unit test expects the old title "Hello, ng-primeui". The Vue unit test mounts the app without PrimeVue.
 
 ## Publishing the Library
 
-Publishing is separate from development installs. `@abo/lib-primeui` still publishes to Verdaccio (`publishConfig.registry` = `http://localhost:4873/`) with `npm publish` or `npm run release` from `lib-primeui/`; see the [library README](lib-primeui/README.md). The apps' `.npmrc` files still route the `@abo` scope to Verdaccio, but the workspace link means installs do not contact it.
+Publishing is separate from development installs. `@abo/lib-primeui` still publishes to Verdaccio (`publishConfig.registry` = `http://localhost:4873/`) with `npm publish` or `npm run release` from `packages/lib-primeui/`; see the [library README](packages/lib-primeui/README.md). The apps' `.npmrc` files still route the `@abo` scope to Verdaccio, but the workspace link means installs do not contact it.
 
 ## Migration baseline (17 November 2026)
 
