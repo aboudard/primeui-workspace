@@ -11,6 +11,7 @@
     "build:backend": "pnpm --filter back-todo build",
     "watch:library": "pnpm --filter @abo/lib-primeui dev",
     "dev": "pnpm run build:library && pnpm -r --parallel --if-present run dev",
+    "dev:windows": "powershell.exe -NoProfile -File .\\dev-windows.ps1",
     "dev:angular": "pnpm run build:library && pnpm --filter ng-primeui dev",
     "dev:react": "pnpm run build:library && pnpm --filter react-primeui dev",
     "dev:vue": "pnpm run build:library && pnpm --filter vue-primeui dev",

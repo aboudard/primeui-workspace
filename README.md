@@ -39,10 +39,13 @@ Run commands from the repository root. The root build uses pnpm's dependency-top
 | Watch the library | `pnpm run watch:library` |
 | Run one app (library is built first for UI apps) | `pnpm run dev:angular` / `pnpm run dev:react` / `pnpm run dev:vue` / `pnpm run dev:backend` |
 | Run all four apps and watch the library | `pnpm dev` |
+| Run all apps and the library watcher in separate Windows consoles | `pnpm run dev:windows` |
 | Run one package check | `pnpm run check:library`, `check:angular`, `check:react`, `check:vue`, or `check:backend` |
 | Run all package checks | `pnpm check` |
 
 Combined development builds the library before starting its watcher and the applications. pnpm owns the child processes so interruption and startup failures propagate without shell-specific background processes. Angular, React, and Vue bind to `127.0.0.1` on ports `4200`, `5173`, and `5174`; the backend uses port `3000`. React and Vue E2E use distinct strict ports, and Vue's CI preview remains on `4173`.
+
+On Windows, `pnpm run dev:windows` builds the library once, then opens a separate PowerShell console for each app and the library watcher. Each console stays open and can be stopped independently with `Ctrl+C`; closing the launcher does not stop them. Startup errors after the consoles open are shown in their respective consoles rather than propagated to the launcher. PowerShell's execution policy must allow the launcher script to run.
 
 Checks compose each package's existing build, tests, and non-mutating lint commands. Angular tests run with `--watch=false`; Vue tests run with `vitest run`; Vue's auto-fixing lint scripts are not used by workspace checks. Angular has no lint script, React has no unit-test script, and the library has no test or lint scripts. E2E tests remain package-local (`e2e`, `test:e2e`, or Angular's schematic-managed `ng e2e`). Install Playwright browsers before the first E2E run with `pnpm --filter <app> exec playwright install`.
 
