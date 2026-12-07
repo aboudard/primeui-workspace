@@ -1,9 +1,6 @@
 packages:
-  - back-todo
-  - lib-primeui
-  - ng-primeui
-  - react-primeui
-  - vue-primeui
+  - apps/*
+  - packages/*
 
 allowBuilds:
   '@parcel/watcher': true
